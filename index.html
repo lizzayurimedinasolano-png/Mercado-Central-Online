@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mercado Central Online</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f5;color:#20342c}
+header{background:#0f6b4f;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:800}.subtitle{font-size:14px;opacity:.9}
+nav{background:white;padding:12px 7%;display:flex;gap:10px;box-shadow:0 2px 12px #0001;position:sticky;top:0;z-index:10}
+nav button{border:0;padding:11px 18px;border-radius:10px;background:#eaf1ed;color:#24483b;font-weight:bold;cursor:pointer}
+nav button.active,nav button:hover{background:#0f6b4f;color:white}
+main{max-width:1100px;margin:30px auto;padding:0 20px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#dff3e9,#edf8f3);border-radius:24px;padding:45px;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:40px;max-width:720px;margin:12px 0}
+.hero p{font-size:18px;line-height:1.5;max-width:650px}.bigcart{font-size:105px}
+.btn{border:0;background:#0f6b4f;color:white;padding:13px 21px;border-radius:10px;font-weight:bold;cursor:pointer}
+.features,.grid,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.feature,.card,.stat,.panel{background:white;border-radius:17px;padding:22px;box-shadow:0 4px 15px #0000000c}
+.feature .icon{font-size:34px}.feature h3{margin:12px 0 6px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.search{padding:13px;border:1px solid #cbd8d2;border-radius:10px;width:270px}
+.card .emoji{font-size:48px}.card h3{margin:10px 0 5px}.price{font-size:23px;font-weight:800;color:#0f6b4f}
+.badge{display:inline-block;background:#fff0c9;color:#805b00;padding:5px 8px;border-radius:7px;font-size:12px;font-weight:bold}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center}.stat strong{display:block;font-size:30px;color:#0f6b4f}.stat span{font-size:13px;color:#68756f}
+.form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:15px 0}
+.form input{padding:13px;border:1px solid #cbd8d2;border-radius:9px}
+.check{display:flex;align-items:center;gap:7px;margin:10px 0 16px}
+.tip{margin-top:18px;border-left:5px solid #0f6b4f}
+.toast{position:fixed;right:25px;bottom:25px;background:#20342c;color:white;padding:14px 20px;border-radius:10px;display:none}
+@media(max-width:750px){header{display:block}.subtitle{margin-top:7px}.hero{padding:25px}.hero h1{font-size:30px}.bigcart{display:none}.features,.grid,.stats,.form{grid-template-columns:1fr}.head{display:block}.search{width:100%;margin-top:12px}nav{overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🛒 Mercado Central Online</div>
+<div class="subtitle">Compra local · apoya a nuestros comerciantes</div>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('inicio',this)">🏠 Inicio</button>
+<button onclick="showPage('productos',this)">🛍️ Productos</button>
+<button onclick="showPage('ofertas',this)">🔥 Ofertas</button>
+<button onclick="showPage('negocio',this)">📊 Mi negocio</button>
+</nav>
+
+<main>
+<section id="inicio" class="page active">
+<div class="hero">
+<div>
+<span>📍 Mercado Central</span>
+<h1>Conectamos a los comerciantes con más clientes.</h1>
+<p>Una plataforma sencilla para publicar productos, promocionar ofertas y mejorar las ventas de los comerciantes.</p>
+<button class="btn" onclick="showPage('productos')">Ver productos</button>
+</div>
+<div class="bigcart">🛒</div>
+</div>
+<div class="features">
+<div class="feature"><div class="icon">📦</div><h3>Publica</h3><p>Registra tus productos y precios fácilmente.</p></div>
+<div class="feature"><div class="icon">🔥</div><h3>Promociona</h3><p>Crea ofertas para atraer nuevos clientes.</p></div>
+<div class="feature"><div class="icon">📈</div><h3>Mejora</h3><p>Observa tus resultados y recibe recomendaciones.</p></div>
+</div>
+</section>
+
+<section id="productos" class="page">
+<div class="head"><div><h2>🛍️ Productos</h2><p>Encuentra productos de nuestros comerciantes.</p></div><input class="search" id="search" placeholder="🔎 Buscar producto..." oninput="render()"></div>
+<div id="products" class="grid"></div>
+</section>
+
+<section id="ofertas" class="page">
+<h2>🔥 Ofertas del día</h2><p>Promociones publicadas por los comerciantes.</p>
+<div id="offers" class="grid"></div>
+</section>
+
+<section id="negocio" class="page">
+<h2>📊 Mi negocio</h2>
+<div class="stats">
+<div class="stat"><strong id="count">6</strong><span>Productos publicados</span></div>
+<div class="stat"><strong>12</strong><span>Ventas de ejemplo</span></div>
+<div class="stat"><strong>S/ 86.50</strong><span>Ingresos de ejemplo</span></div>
+</div>
+<div class="panel">
+<h3>➕ Publicar producto</h3>
+<div class="form">
+<input id="name" placeholder="Nombre del producto">
+<input id="price" type="number" step="0.10" placeholder="Precio (S/)">
+<input id="category" placeholder="Categoría">
+</div>
+<label class="check"><input id="offer" type="checkbox"> Marcar como oferta</label>
+<button class="btn" onclick="addProduct()">Publicar producto</button>
+</div>
+<div class="panel tip"><b>💡 Recomendación:</b> Publica ofertas de productos de uso frecuente para atraer más clientes.</div>
+</section>
+</main>
+<div id="toast" class="toast">✅ Producto publicado</div>
+
+<script>
+const defaults=[
+{name:'Arroz',price:4.50,cat:'Abarrotes',emoji:'🍚',offer:false},
+{name:'Azúcar',price:4.00,cat:'Abarrotes',emoji:'🧂',offer:true},
+{name:'Aceite',price:8.50,cat:'Abarrotes',emoji:'🫗',offer:false},
+{name:'Leche',price:4.20,cat:'Lácteos',emoji:'🥛',offer:true},
+{name:'Fideos',price:3.20,cat:'Abarrotes',emoji:'🍝',offer:false},
+{name:'Atún',price:5.50,cat:'Conservas',emoji:'🥫',offer:false}
+];
+let products=JSON.parse(localStorage.getItem('mercadoCentralOnline'))||defaults;
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ render();
+}
+function card(p){
+ return `<div class="card"><div class="emoji">${p.emoji}</div>${p.offer?'<span class="badge">🔥 OFERTA</span>':''}<h3>${p.name}</h3><p>${p.cat}</p><div class="price">S/ ${Number(p.price).toFixed(2)}</div></div>`;
+}
+function render(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ document.getElementById('products').innerHTML=products.filter(p=>(p.name+' '+p.cat).toLowerCase().includes(q)).map(card).join('');
+ document.getElementById('offers').innerHTML=products.filter(p=>p.offer).map(card).join('');
+ document.getElementById('count').textContent=products.length;
+ localStorage.setItem('mercadoCentralOnline',JSON.stringify(products));
+}
+function addProduct(){
+ const name=document.getElementById('name').value.trim();
+ const price=Number(document.getElementById('price').value);
+ const cat=document.getElementById('category').value.trim()||'Abarrotes';
+ const offer=document.getElementById('offer').checked;
+ if(!name||!price){alert('Completa el nombre y el precio.');return}
+ products.unshift({name,price,cat,emoji:'🛒',offer});
+ localStorage.setItem('mercadoCentralOnline',JSON.stringify(products));
+ document.getElementById('name').value='';document.getElementById('price').value='';document.getElementById('category').value='';document.getElementById('offer').checked=false;
+ showPage('productos');
+ const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',2000);
+}
+render();
+</script>
+</body>
+</html>

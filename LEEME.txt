@@ -1,0 +1,10 @@
+MERCADO CENTRAL ONLINE
+
+Versión corregida: todo el diseño está dentro de index.html, así que no depende de archivos externos.
+
+Para abrir:
+1. Descomprime el ZIP.
+2. Abre index.html con Chrome o Edge.
+3. La app funcionará directamente.
+
+Puedes publicar productos desde "Mi negocio". Los productos quedan guardados en ese navegador.
